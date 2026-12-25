@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+/* Visible keyboard focus everywhere */
+:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+@keyframes pop {
+  0% { transform: scale(0.6); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.animate-pop { animation: pop 0.25s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pop { animation: none; }
+}

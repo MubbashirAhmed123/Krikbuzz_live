@@ -1,0 +1,31 @@
+# Render blueprint for the API + WebSocket server.
+# Render → New → Blueprint → pick this repo. Fill in the "sync: false" values in the dashboard.
+services:
+  - type: web
+    name: krikbuzz-api
+    runtime: node
+    plan: free # free instances sleep after 15 min without traffic: see README "Keeping it always live"
+    buildCommand: npm ci --include=dev && npm run build -w server
+    startCommand: npm start -w server
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGOMS_DISABLE_POSTINSTALL
+        value: "1"
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: GROQ_API_KEY
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: CORS_ORIGIN
+        sync: false
+      - key: BALL_INTERVAL_MS
+        value: "2500"
+      - key: OVERS_PER_INNINGS
+        value: "5"
